@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>CampusLA — El portal de certificación más grande de LATAM</title>
   <style>
-    .campusla-pieza-estatica,
-    .campusla-pieza-estatica * {
+    .campusla-pieza-wrap,
+    .campusla-pieza-wrap * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
@@ -16,18 +16,19 @@
       background-image: none !important;
     }
 
-    .campusla-pieza-estatica {
-      --bg-page: #f8fafc;
+    .campusla-pieza-wrap {
+      --bg-page: #f4f6f9;
       --surface: #ffffff;
       --ink-main: #0f172a;
-      --ink-muted: #475569;
-      --brand-yellow: #facc15;
-      --brand-amber: #eab308;
-      --brand-pink: #ec4899;
-      --brand-blue: #0284c7;
-      --brand-orange: #f97316;
-      --brand-lime: #65a30d;
-      --brand-purple: #8b5cf6;
+      --ink-muted: #64748b;
+      --c-green-neon: #22c55e;
+      --c-pink: #ec4899;
+      --c-lime: #65a30d;
+      --c-blue: #0284c7;
+      --c-orange: #f97316;
+      --c-yellow: #facc15;
+      --c-purple: #8b5cf6;
+      --c-dark: #090d16;
       --border-soft: #e2e8f0;
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background-color: var(--bg-page);
@@ -38,17 +39,17 @@
       width: 100%;
     }
 
-    .campusla-pieza-estatica .pieza-marco {
+    .campusla-pieza-wrap .pieza-marco {
       width: 100%;
-      max-width: 720px;
+      max-width: 780px;
       background-color: var(--surface);
       border: 1px solid var(--border-soft);
     }
 
-    .campusla-pieza-estatica .barra-dominio {
+    .campusla-pieza-wrap .barra-dominio {
+      padding: 8px 16px;
       background-color: var(--surface);
       border-bottom: 1px solid var(--border-soft);
-      padding: 8px 16px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -56,78 +57,118 @@
       flex-wrap: wrap;
     }
 
-    .campusla-pieza-estatica .dominio-texto {
+    .campusla-pieza-wrap .dominio-enlace {
       font-size: 0.8rem;
       font-weight: 800;
-      color: var(--brand-blue);
+      color: var(--c-blue);
       text-decoration: none;
     }
 
-    .campusla-pieza-estatica .cta-arriba {
-      background-color: var(--brand-yellow);
+    .campusla-pieza-wrap .cta-arriba {
+      background-color: var(--c-yellow);
       color: var(--ink-main);
-      border: 1px solid var(--ink-main);
-      padding: 4px 10px;
-      font-size: 0.68rem;
+      border: none;
+      padding: 5px 12px;
+      font-size: 0.7rem;
       font-weight: 800;
       text-transform: uppercase;
       text-decoration: none;
       display: inline-block;
     }
 
-    .campusla-pieza-estatica .barra-negra-logo {
-      background-color: #090d16;
+    .campusla-pieza-wrap .barra-negra-logo {
+      background-color: var(--c-dark);
       padding: 11px 16px;
       display: flex;
       align-items: center;
     }
 
-    .campusla-pieza-estatica .logo-campus-pieza {
+    .campusla-pieza-wrap .logo-campusla {
       font-size: 1.05rem;
       font-weight: 900;
       letter-spacing: 0.04em;
       color: #ffffff;
-      display: inline-flex;
-      align-items: center;
     }
 
-    .campusla-pieza-estatica .logo-la-pieza {
-      color: var(--brand-yellow);
-      margin-left: 1px;
+    .campusla-pieza-wrap .logo-campusla .la-neon {
+      color: var(--c-green-neon);
     }
 
-    .campusla-pieza-estatica .cuerpo-pieza {
-      padding: 22px 18px;
+    .campusla-pieza-wrap .franja-colores {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      height: 5px;
+      width: 100%;
     }
 
-    .campusla-pieza-estatica .cabecera-portal {
+    .campusla-pieza-wrap .franja-colores span:nth-child(1) { background-color: var(--c-pink); }
+    .campusla-pieza-wrap .franja-colores span:nth-child(2) { background-color: var(--c-lime); }
+    .campusla-pieza-wrap .franja-colores span:nth-child(3) { background-color: var(--c-blue); }
+    .campusla-pieza-wrap .franja-colores span:nth-child(4) { background-color: var(--c-orange); }
+    .campusla-pieza-wrap .franja-colores span:nth-child(5) { background-color: var(--c-yellow); }
+    .campusla-pieza-wrap .franja-colores span:nth-child(6) { background-color: var(--c-dark); }
+
+    .campusla-pieza-wrap .cuerpo-pieza {
+      padding: 24px 20px;
+    }
+
+    .campusla-pieza-wrap .hero-portal {
       text-align: center;
-      margin-bottom: 18px;
+      margin-bottom: 20px;
     }
 
-    .campusla-pieza-estatica .titulo-campusla {
+    .campusla-pieza-wrap .titulo-portal {
       font-size: 1.55rem;
       font-weight: 900;
       color: var(--ink-main);
       margin-bottom: 6px;
     }
 
-    .campusla-pieza-estatica .copy-portal {
+    .campusla-pieza-wrap .subcopy-portal {
       font-size: 0.98rem;
       font-weight: 800;
+      color: var(--ink-main);
+      margin-bottom: 6px;
+    }
+
+    .campusla-pieza-wrap .hl-amarillo {
+      background-color: var(--c-yellow);
+      padding: 2px 7px;
+    }
+
+    .campusla-pieza-wrap .vocacion-sub {
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+      margin-bottom: 14px;
+    }
+
+    .campusla-pieza-wrap .tarjeta-bloque {
+      background-color: var(--surface);
+      border: 1px solid var(--border-soft);
+      padding: 18px 16px;
+      margin-bottom: 16px;
+      text-align: center;
+    }
+
+    .campusla-pieza-wrap .titulo-bloque {
+      font-size: 0.88rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
       color: var(--ink-main);
       margin-bottom: 12px;
     }
 
-    .campusla-pieza-estatica .resaltado-amarillo {
-      background-color: var(--brand-yellow);
-      padding: 2px 6px;
+    .campusla-pieza-wrap .grid-botones {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 8px;
     }
 
-    .campusla-pieza-estatica .btn-pieza {
-      border: 1px solid var(--ink-main);
-      padding: 6px 11px;
-      font-size: 0.7rem;
+    .campusla-pieza-wrap .btn-solido {
+      border: none;
+      padding: 8px 12px;
+      font-size: 0.72rem;
       font-weight: 800;
       text-transform: uppercase;
       text-decoration: none;
@@ -135,91 +176,63 @@
       align-items: center;
       justify-content: center;
       text-align: center;
-      line-height: 1.2;
+      line-height: 1.25;
     }
 
-    .campusla-pieza-estatica .b-amarillo { background-color: var(--brand-yellow); color: var(--ink-main); }
-    .campusla-pieza-estatica .b-azul { background-color: var(--brand-blue); color: #ffffff; }
-    .campusla-pieza-estatica .b-rosa { background-color: var(--brand-pink); color: #ffffff; }
-    .campusla-pieza-estatica .b-naranja { background-color: var(--brand-orange); color: #ffffff; }
-    .campusla-pieza-estatica .b-morado { background-color: var(--brand-purple); color: #ffffff; }
-    .campusla-pieza-estatica .b-lima { background-color: var(--brand-lime); color: #ffffff; }
-    .campusla-pieza-estatica .b-oscuro { background-color: var(--ink-main); color: #ffffff; }
-    .campusla-pieza-estatica .b-ambar { background-color: var(--brand-amber); color: var(--ink-main); }
+    .campusla-pieza-wrap .s-amarillo { background-color: var(--c-yellow); color: var(--ink-main); }
+    .campusla-pieza-wrap .s-azul { background-color: var(--c-blue); color: #ffffff; }
+    .campusla-pieza-wrap .s-rosa { background-color: var(--c-pink); color: #ffffff; }
+    .campusla-pieza-wrap .s-naranja { background-color: var(--c-orange); color: #ffffff; }
+    .campusla-pieza-wrap .s-lima { background-color: var(--c-lime); color: #ffffff; }
+    .campusla-pieza-wrap .s-morado { background-color: var(--c-purple); color: #ffffff; }
+    .campusla-pieza-wrap .s-oscuro { background-color: var(--c-dark); color: #ffffff; }
 
-    .campusla-pieza-estatica .franja-red {
-      background-color: #f8fafc;
-      border: 1px solid var(--border-soft);
-      padding: 14px;
-      margin-bottom: 18px;
-      text-align: center;
-    }
-
-    .campusla-pieza-estatica .texto-red {
-      font-size: 0.9rem;
+    .campusla-pieza-wrap .red-texto {
+      font-size: 0.92rem;
       font-weight: 800;
       color: var(--ink-main);
       margin-bottom: 10px;
     }
 
-    .campusla-pieza-estatica .grupo-botones {
-      margin-bottom: 18px;
-    }
-
-    .campusla-pieza-estatica .titulo-grupo {
-      font-size: 0.78rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
-      color: var(--ink-main);
-      text-align: center;
-      margin-bottom: 8px;
-    }
-
-    .campusla-pieza-estatica .grilla-pieza {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-      gap: 7px;
-    }
-
-    .campusla-pieza-estatica .cierre-pieza {
-      border-top: 1px solid var(--border-soft);
-      padding-top: 16px;
+    .campusla-pieza-wrap .cierre-pieza {
+      background-color: var(--surface);
+      border: 1px solid var(--border-soft);
+      padding: 20px 16px;
       text-align: center;
     }
 
-    .campusla-pieza-estatica .btn-registro-pieza {
-      padding: 9px 18px;
-      font-size: 0.78rem;
+    .campusla-pieza-wrap .btn-registro {
+      padding: 11px 22px;
+      font-size: 0.82rem;
       margin-bottom: 8px;
     }
 
-    .campusla-pieza-estatica .nota-gratis {
+    .campusla-pieza-wrap .texto-gratis {
       font-size: 0.8rem;
       font-weight: 700;
       color: var(--ink-muted);
       margin-bottom: 4px;
     }
 
-    .campusla-pieza-estatica .dominio-final {
-      font-size: 0.84rem;
+    .campusla-pieza-wrap .dominio-cierre {
+      font-size: 0.85rem;
       font-weight: 800;
-      color: var(--brand-blue);
+      color: var(--c-blue);
       margin-bottom: 8px;
     }
 
-    .campusla-pieza-estatica .lema-mundial {
-      font-size: 0.98rem;
+    .campusla-pieza-wrap .lema-mundial {
+      font-size: 1rem;
       font-weight: 900;
       color: var(--ink-main);
     }
   </style>
 </head>
 <body>
-  <section class="campusla-pieza-estatica" aria-label="Pieza publicitaria CampusLA">
+  <section class="campusla-pieza-wrap" aria-label="Pieza publicitaria CampusLA">
     <main class="pieza-marco">
       <div class="barra-dominio">
-        <a href="https://www.campuslatinoamerica.edu.co" target="_blank" rel="noopener noreferrer" class="dominio-texto">
+        <a href="https://www.campuslatinoamerica.edu.co" target="_blank" rel="noopener noreferrer" class="dominio-enlace">
           www.campuslatinoamerica.edu.co
         </a>
         <a href="https://www.campuslatinoamerica.edu.co" target="_blank" rel="noopener noreferrer" class="cta-arriba">
@@ -228,63 +241,87 @@
       </div>
 
       <header class="barra-negra-logo" aria-label="Logo CampusLA">
-        <span class="logo-campus-pieza">CAMPUS<span class="logo-la-pieza">LA</span></span>
+        <span class="logo-campusla">CAMPUS<span class="la-neon">LA</span></span>
       </header>
 
+      <div class="franja-colores" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span><span></span>
+      </div>
+
       <section class="cuerpo-pieza">
-        <div class="cabecera-portal">
-          <h1 class="titulo-campusla">CampusLA</h1>
-          <p class="copy-portal">
-            <span class="resaltado-amarillo">El portal de certificación más grande de LATAM</span>
+        <div class="hero-portal">
+          <h1 class="titulo-portal">CampusLA</h1>
+          <p class="subcopy-portal">
+            <span class="hl-amarillo">El portal de certificación más grande de LATAM</span>
           </p>
-          <a href="https://www.campuslatinoamerica.edu.co" target="_blank" rel="noopener noreferrer" class="btn-pieza b-amarillo">
+          <p class="vocacion-sub">
+            Descubre tu vocación, certifícate y conecta con tu camino académico y profesional.
+          </p>
+          <a href="https://www.campuslatinoamerica.edu.co" target="_blank" rel="noopener noreferrer" class="btn-solido s-amarillo">
             Empieza tu certificación gratis
           </a>
         </div>
 
-        <div class="franja-red">
-          <p class="texto-red">
+        <div class="tarjeta-bloque">
+          <p class="red-texto">
             Únete a la red social y conecta con miles de estudiantes de Latam
           </p>
-          <a href="https://www.campuslatinoamerica.edu.co" target="_blank" rel="noopener noreferrer" class="btn-pieza b-azul">
+          <a href="https://www.campuslatinoamerica.edu.co" target="_blank" rel="noopener noreferrer" class="btn-solido s-azul">
             Unirme en www.campuslatinoamerica.edu.co
           </a>
         </div>
 
-        <div class="grupo-botones">
-          <p class="titulo-grupo">Especialistas y Asistentes IA CampusLA</p>
-          <div class="grilla-pieza">
-            <a href="https://www.campuslatinoamerica.edu.co" target="_blank" rel="noopener noreferrer" class="btn-pieza b-amarillo">Docente y Orientación</a>
-            <a href="https://www.campuslatinoamerica.edu.co" target="_blank" rel="noopener noreferrer" class="btn-pieza b-rosa">Médico · Dr. Daniel</a>
-            <a href="https://www.campuslatinoamerica.edu.co" target="_blank" rel="noopener noreferrer" class="btn-pieza b-naranja">Veterinaria · Dra. María</a>
-            <a href="https://www.campuslatinoamerica.edu.co" target="_blank" rel="noopener noreferrer" class="btn-pieza b-morado">Bibliotecario · Darío</a>
-            <a href="https://www.campuslatinoamerica.edu.co" target="_blank" rel="noopener noreferrer" class="btn-pieza b-oscuro">Finanzas · Estefanía</a>
-            <a href="https://www.campuslatinoamerica.edu.co" target="_blank" rel="noopener noreferrer" class="btn-pieza b-lima">Bienestar · Sarah N</a>
-            <a href="https://www.campuslatinoamerica.edu.co" target="_blank" rel="noopener noreferrer" class="btn-pieza b-azul">Legal · Abogada Lina</a>
-            <a href="https://www.campuslatinoamerica.edu.co" target="_blank" rel="noopener noreferrer" class="btn-pieza b-ambar">Guías · Lucía, César y Óscar</a>
+        <div class="tarjeta-bloque">
+          <h2 class="titulo-bloque">9 Agentes IA</h2>
+          <div class="grid-botones">
+            <a href="https://www.campuslatinoamerica.edu.co" target="_blank" rel="noopener noreferrer" class="btn-solido s-amarillo">Agente IA 1</a>
+            <a href="https://www.campuslatinoamerica.edu.co" target="_blank" rel="noopener noreferrer" class="btn-solido s-azul">Agente IA 2</a>
+            <a href="https://www.campuslatinoamerica.edu.co" target="_blank" rel="noopener noreferrer" class="btn-solido s-rosa">Agente IA 3</a>
+            <a href="https://www.campuslatinoamerica.edu.co" target="_blank" rel="noopener noreferrer" class="btn-solido s-naranja">Agente IA 4</a>
+            <a href="https://www.campuslatinoamerica.edu.co" target="_blank" rel="noopener noreferrer" class="btn-solido s-lima">Agente IA 5</a>
+            <a href="https://www.campuslatinoamerica.edu.co" target="_blank" rel="noopener noreferrer" class="btn-solido s-morado">Agente IA 6</a>
+            <a href="https://www.campuslatinoamerica.edu.co" target="_blank" rel="noopener noreferrer" class="btn-solido s-oscuro">Agente IA 7</a>
+            <a href="https://www.campuslatinoamerica.edu.co" target="_blank" rel="noopener noreferrer" class="btn-solido s-amarillo">Agente IA 8</a>
+            <a href="https://www.campuslatinoamerica.edu.co" target="_blank" rel="noopener noreferrer" class="btn-solido s-azul">Agente IA 9</a>
           </div>
         </div>
 
-        <div class="grupo-botones">
-          <p class="titulo-grupo">Herramientas de CampusLA</p>
-          <div class="grilla-pieza">
-            <a href="https://www.campuslatinoamerica.edu.co" target="_blank" rel="noopener noreferrer" class="btn-pieza b-amarillo">Certificaciones</a>
-            <a href="https://www.campuslatinoamerica.edu.co" target="_blank" rel="noopener noreferrer" class="btn-pieza b-azul">Cursos</a>
-            <a href="https://www.campuslatinoamerica.edu.co" target="_blank" rel="noopener noreferrer" class="btn-pieza b-rosa">Idiomas</a>
-            <a href="https://www.campuslatinoamerica.edu.co" target="_blank" rel="noopener noreferrer" class="btn-pieza b-naranja">Homologación</a>
-            <a href="https://www.campuslatinoamerica.edu.co" target="_blank" rel="noopener noreferrer" class="btn-pieza b-morado">Red Social y Chat</a>
-            <a href="https://www.campuslatinoamerica.edu.co" target="_blank" rel="noopener noreferrer" class="btn-pieza b-lima">Finanzas y Pagos</a>
-            <a href="https://www.campuslatinoamerica.edu.co" target="_blank" rel="noopener noreferrer" class="btn-pieza b-oscuro">Contratos y PDF</a>
-            <a href="https://www.campuslatinoamerica.edu.co" target="_blank" rel="noopener noreferrer" class="btn-pieza b-ambar">Convenios y SECOP</a>
+        <div class="tarjeta-bloque">
+          <h2 class="titulo-bloque">12 Certificados de Conocimiento</h2>
+          <div class="grid-botones">
+            <a href="https://www.campuslatinoamerica.edu.co" target="_blank" rel="noopener noreferrer" class="btn-solido s-amarillo">Certificado 1</a>
+            <a href="https://www.campuslatinoamerica.edu.co" target="_blank" rel="noopener noreferrer" class="btn-solido s-azul">Certificado 2</a>
+            <a href="https://www.campuslatinoamerica.edu.co" target="_blank" rel="noopener noreferrer" class="btn-solido s-rosa">Certificado 3</a>
+            <a href="https://www.campuslatinoamerica.edu.co" target="_blank" rel="noopener noreferrer" class="btn-solido s-naranja">Certificado 4</a>
+            <a href="https://www.campuslatinoamerica.edu.co" target="_blank" rel="noopener noreferrer" class="btn-solido s-lima">Certificado 5</a>
+            <a href="https://www.campuslatinoamerica.edu.co" target="_blank" rel="noopener noreferrer" class="btn-solido s-morado">Certificado 6</a>
+            <a href="https://www.campuslatinoamerica.edu.co" target="_blank" rel="noopener noreferrer" class="btn-solido s-oscuro">Certificado 7</a>
+            <a href="https://www.campuslatinoamerica.edu.co" target="_blank" rel="noopener noreferrer" class="btn-solido s-amarillo">Certificado 8</a>
+            <a href="https://www.campuslatinoamerica.edu.co" target="_blank" rel="noopener noreferrer" class="btn-solido s-azul">Certificado 9</a>
+            <a href="https://www.campuslatinoamerica.edu.co" target="_blank" rel="noopener noreferrer" class="btn-solido s-rosa">Certificado 10</a>
+            <a href="https://www.campuslatinoamerica.edu.co" target="_blank" rel="noopener noreferrer" class="btn-solido s-naranja">Certificado 11</a>
+            <a href="https://www.campuslatinoamerica.edu.co" target="_blank" rel="noopener noreferrer" class="btn-solido s-lima">Certificado 12</a>
+          </div>
+        </div>
+
+        <div class="tarjeta-bloque">
+          <h2 class="titulo-bloque">Exámenes Internacionales y Ecosistema</h2>
+          <div class="grid-botones">
+            <a href="https://www.campuslatinoamerica.edu.co" target="_blank" rel="noopener noreferrer" class="btn-solido s-azul">Exámenes Internacionales</a>
+            <a href="https://www.campuslatinoamerica.edu.co" target="_blank" rel="noopener noreferrer" class="btn-solido s-amarillo">Cursos y Rutas</a>
+            <a href="https://www.campuslatinoamerica.edu.co" target="_blank" rel="noopener noreferrer" class="btn-solido s-rosa">Homologación</a>
+            <a href="https://www.campuslatinoamerica.edu.co" target="_blank" rel="noopener noreferrer" class="btn-solido s-naranja">Red Social y Chat</a>
+            <a href="https://www.campuslatinoamerica.edu.co" target="_blank" rel="noopener noreferrer" class="btn-solido s-lima">Finanzas y Pagos</a>
+            <a href="https://www.campuslatinoamerica.edu.co" target="_blank" rel="noopener noreferrer" class="btn-solido s-oscuro">Contratos y Servicios</a>
           </div>
         </div>
 
         <div class="cierre-pieza">
-          <a href="https://www.campuslatinoamerica.edu.co" target="_blank" rel="noopener noreferrer" class="btn-pieza b-amarillo btn-registro-pieza">
+          <a href="https://www.campuslatinoamerica.edu.co" target="_blank" rel="noopener noreferrer" class="btn-solido s-amarillo btn-registro">
             REGÍSTRATE GRATIS
           </a>
-          <p class="nota-gratis">Es gratis y siempre lo será</p>
-          <p class="dominio-final">www.campuslatinoamerica.edu.co</p>
+          <p class="texto-gratis">Es gratis y siempre lo será</p>
+          <p class="dominio-cierre">www.campuslatinoamerica.edu.co</p>
           <p class="lema-mundial">De Clase Mundial</p>
         </div>
       </section>
