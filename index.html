@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CampusLA — Pieza Promocional y Descarga Compilada</title>
+  <title>CampusLA — Pieza Promocional, Reacciones y Descarga Compilada</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -49,6 +49,33 @@
         <span class="url-campusla">www.campuslatinoamerica.edu.co</span>
       </div>
 
+      <!-- Motor de reacciones tipo engine social (Like, Funny, Angry, Enternece) -->
+      <div class="reacciones-box" aria-label="Reacciones de la pieza">
+        <div class="reacciones-botones" role="group" aria-label="Elige una reacción">
+          <button type="button" class="btn-reaccion" data-reaccion="like" aria-pressed="false">
+            <span class="reaccion-icono" aria-hidden="true">👍</span>
+            <span class="reaccion-etiqueta">Like</span>
+            <span class="reaccion-contador" id="count-like">0</span>
+          </button>
+          <button type="button" class="btn-reaccion" data-reaccion="funny" aria-pressed="false">
+            <span class="reaccion-icono" aria-hidden="true">😂</span>
+            <span class="reaccion-etiqueta">Funny</span>
+            <span class="reaccion-contador" id="count-funny">0</span>
+          </button>
+          <button type="button" class="btn-reaccion" data-reaccion="angry" aria-pressed="false">
+            <span class="reaccion-icono" aria-hidden="true">😡</span>
+            <span class="reaccion-etiqueta">Angry</span>
+            <span class="reaccion-contador" id="count-angry">0</span>
+          </button>
+          <button type="button" class="btn-reaccion" data-reaccion="enternece" aria-pressed="false">
+            <span class="reaccion-icono" aria-hidden="true">🥰</span>
+            <span class="reaccion-etiqueta">Enternece</span>
+            <span class="reaccion-contador" id="count-enternece">0</span>
+          </button>
+        </div>
+        <p id="resumen-reacciones" class="reacciones-resumen">0 reacciones · Sin reacción activa</p>
+      </div>
+
       <footer class="pieza-footer">
         <p class="footer-clase-mundial">De Clase Mundial</p>
         <p class="footer-gratis">Es gratis y siempre lo será</p>
@@ -61,3 +88,521 @@
   <script src="app.js"></script>
 </body>
 </html>
+```[cite: 13]
+
+### `styles.css`
+```css
+/* Reset y base limpia sin degradados ni bordes pesados en botones */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg-page: #f1f5f9;
+  --surface: #ffffff;
+  --ink-main: #0f172a;
+  --ink-muted: #475569;
+  --lime-green: #84cc16;
+  --accent-yellow: #facc15;
+  --rubik-pink: #ec4899;
+  --rubik-lime: #65a30d;
+  --rubik-blue: #0284c7;
+  --rubik-orange: #f97316;
+  --rubik-yellow: #eab308;
+  --rubik-purple: #8b5cf6;
+  --react-active-bg: #eff6ff;
+}
+
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--bg-page);
+  color: var(--ink-main);
+  padding: 20px 14px;
+  display: flex;
+  justify-content: center;
+}
+
+.page-wrapper {
+  width: 100%;
+  max-width: 540px;
+}
+
+.top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+
+.badge-tag {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--ink-main);
+}
+
+.btn-download {
+  background-color: var(--rubik-blue);
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  padding: 9px 16px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-download:hover {
+  background-color: #0369a1;
+}
+
+.pieza-card {
+  background-color: var(--surface);
+  border-radius: 10px;
+  padding: 24px 20px;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+  text-align: center;
+}
+
+.pieza-header {
+  margin-bottom: 16px;
+}
+
+/* Soporte para logo blanco sobre fondo oscuro sutil sin alterar el fondo general */
+.logo-wrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #0f172a;
+  padding: 8px 14px;
+  border-radius: 8px;
+  margin: 0 auto 12px auto;
+}
+
+.pieza-logo {
+  max-height: 46px;
+  width: auto;
+  display: block;
+}
+
+.copy-portal {
+  text-align: center;
+  color: var(--lime-green);
+  font-weight: 800;
+  font-size: 1rem;
+  line-height: 1.35;
+  text-decoration: underline;
+  text-decoration-color: var(--accent-yellow);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 4px;
+}
+
+.pieza-pilares {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin: 16px 0 10px 0;
+  font-weight: 800;
+  font-size: 1.15rem;
+}
+
+.pilar-certifica { color: var(--rubik-blue); }
+.pilar-homologa { color: var(--rubik-orange); }
+.pilar-graduate { color: var(--rubik-pink); }
+
+.copy-conecta {
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+  margin-bottom: 6px;
+}
+
+.copy-unete {
+  font-size: 0.68rem;
+  color: var(--ink-muted);
+  margin-bottom: 16px;
+}
+
+.gadgets-lista {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 12px;
+  margin-bottom: 14px;
+}
+
+.gadget-item {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--ink-main);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+.gadget-1 { text-decoration-color: var(--rubik-pink); }
+.gadget-2 { text-decoration-color: var(--rubik-lime); }
+.gadget-3 { text-decoration-color: var(--rubik-blue); }
+.gadget-4 { text-decoration-color: var(--rubik-orange); }
+.gadget-5 { text-decoration-color: var(--rubik-yellow); }
+.gadget-6 { text-decoration-color: var(--rubik-purple); }
+
+.copy-red {
+  font-size: 0.68rem;
+  color: var(--ink-muted);
+  margin-bottom: 18px;
+}
+
+.cta-zona {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+/* Boton plano: sin degradados ni bordes */
+.btn-registro-plano {
+  background-color: var(--rubik-yellow);
+  color: var(--ink-main);
+  border: none;
+  border-radius: 6px;
+  padding: 11px 22px;
+  font-size: 0.85rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.url-campusla {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--ink-main);
+}
+
+/* Barra de reacciones tipo engine social */
+.reacciones-box {
+  border-top: 1px solid #e2e8f0;
+  padding-top: 14px;
+  margin-bottom: 14px;
+}
+
+.reacciones-botones {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+@media (min-width: 460px) {
+  .reacciones-botones {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.btn-reaccion {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  background-color: #f8fafc;
+  color: var(--ink-main);
+  border: none;
+  border-radius: 6px;
+  padding: 8px 8px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+.btn-reaccion:hover {
+  background-color: #e2e8f0;
+}
+
+.btn-reaccion.is-active {
+  background-color: var(--react-active-bg);
+  color: var(--rubik-blue);
+  transform: translateY(-1px);
+}
+
+.btn-reaccion.is-pulsing .reaccion-icono {
+  transform: scale(1.28);
+}
+
+.reaccion-icono {
+  display: inline-block;
+  transition: transform 0.18s ease;
+}
+
+.reaccion-contador {
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: var(--ink-muted);
+}
+
+.btn-reaccion.is-active .reaccion-contador {
+  color: var(--rubik-blue);
+}
+
+.reacciones-resumen {
+  margin-top: 8px;
+  font-size: 0.74rem;
+  color: var(--ink-muted);
+}
+
+.pieza-footer {
+  border-top: 1px solid #e2e8f0;
+  padding-top: 12px;
+}
+
+.footer-clase-mundial {
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: var(--ink-main);
+}
+
+.footer-gratis {
+  font-size: 0.75rem;
+  color: var(--ink-muted);
+  margin-top: 2px;
+}
+
+.estado-msg {
+  margin-top: 10px;
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+  text-align: center;
+}
+```[cite: 14]
+
+### `app.js`
+```javascript
+// Ruta confirmada en el repositorio Campusla/piezaspublicitariascampusla (rama main)
+const RUTA_LOGO_CAMPUSLA = "logocampus2.jpg";
+const STORAGE_KEY_REACCIONES = "campusla_reacciones_pieza_v1";
+
+(function iniciarPiezaCampusLA() {
+  const logoEl = document.getElementById("logo-campusla");
+  const btnDescargar = document.getElementById("btn-descargar-pieza");
+  const estadoEl = document.getElementById("estado-descarga");
+  const resumenEl = document.getElementById("resumen-reacciones");
+  const botonesReaccion = Array.from(document.querySelectorAll(".btn-reaccion"));
+
+  const etiquetasReaccion = {
+    like: "Like",
+    funny: "Funny",
+    angry: "Angry",
+    enternece: "Enternece"
+  };
+
+  function estadoInicial() {
+    return {
+      activa: null,
+      conteos: {
+        like: 0,
+        funny: 0,
+        angry: 0,
+        enternece: 0
+      }
+    };
+  }
+
+  function cargarEstadoReacciones() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY_REACCIONES);
+      if (!raw) return estadoInicial();
+      const parsed = JSON.parse(raw);
+      const base = estadoInicial();
+      base.activa = parsed && typeof parsed.activa === "string" ? parsed.activa : null;
+      if (parsed && parsed.conteos) {
+        Object.keys(base.conteos).forEach(function (clave) {
+          const valor = Number(parsed.conteos[clave]);
+          base.conteos[clave] = Number.isFinite(valor) && valor >= 0 ? Math.floor(valor) : 0;
+        });
+      }
+      return base;
+    } catch (e) {
+      return estadoInicial();
+    }
+  }
+
+  function guardarEstadoReacciones(estado) {
+    try {
+      localStorage.setItem(STORAGE_KEY_REACCIONES, JSON.stringify(estado));
+    } catch (e) {
+      // Ignorar si localStorage no esta disponible
+    }
+  }
+
+  let estadoReacciones = cargarEstadoReacciones();
+
+  function renderizarReacciones() {
+    let total = 0;
+    Object.keys(etiquetasReaccion).forEach(function (clave) {
+      const cantidad = estadoReacciones.conteos[clave] || 0;
+      total += cantidad;
+      const countEl = document.getElementById("count-" + clave);
+      if (countEl) countEl.textContent = String(cantidad);
+    });
+
+    botonesReaccion.forEach(function (btn) {
+      const tipo = btn.getAttribute("data-reaccion");
+      const esActiva = estadoReacciones.activa === tipo;
+      btn.classList.toggle("is-active", esActiva);
+      btn.setAttribute("aria-pressed", esActiva ? "true" : "false");
+    });
+
+    if (resumenEl) {
+      const etiquetaActiva = estadoReacciones.activa
+        ? "Tu reacción: " + etiquetasReaccion[estadoReacciones.activa]
+        : "Sin reacción activa";
+      resumenEl.textContent = total + " reacciones · " + etiquetaActiva;
+    }
+  }
+
+  function alternarReaccion(tipo, botonEl) {
+    if (!etiquetasReaccion[tipo]) return;
+    const anterior = estadoReacciones.activa;
+
+    if (anterior === tipo) {
+      estadoReacciones.conteos[tipo] = Math.max(0, (estadoReacciones.conteos[tipo] || 0) - 1);
+      estadoReacciones.activa = null;
+    } else {
+      if (anterior && etiquetasReaccion[anterior]) {
+        estadoReacciones.conteos[anterior] = Math.max(0, (estadoReacciones.conteos[anterior] || 0) - 1);
+      }
+      estadoReacciones.conteos[tipo] = (estadoReacciones.conteos[tipo] || 0) + 1;
+      estadoReacciones.activa = tipo;
+    }
+
+    if (botonEl) {
+      botonEl.classList.remove("is-pulsing");
+      void botonEl.offsetWidth;
+      botonEl.classList.add("is-pulsing");
+      setTimeout(function () {
+        botonEl.classList.remove("is-pulsing");
+      }, 200);
+    }
+
+    guardarEstadoReacciones(estadoReacciones);
+    renderizarReacciones();
+  }
+
+  botonesReaccion.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      const tipo = btn.getAttribute("data-reaccion");
+      alternarReaccion(tipo, btn);
+    });
+  });
+
+  renderizarReacciones();
+
+  if (logoEl && RUTA_LOGO_CAMPUSLA) {
+    logoEl.src = RUTA_LOGO_CAMPUSLA;
+    logoEl.addEventListener("error", function () {
+      if (estadoEl) {
+        estadoEl.textContent = "Revisa la ruta del logo en RUTA_LOGO_CAMPUSLA dentro de app.js.";
+      }
+    });
+  }
+
+  function escaparXml(texto) {
+    return String(texto)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function descargarArchivo(nombreArchivo, contenido, tipoMime) {
+    const blob = new Blob([contenido], { type: tipoMime });
+    const url = URL.createObjectURL(blob);
+    const enlace = document.createElement("a");
+    enlace.href = url;
+    enlace.download = nombreArchivo;
+    document.body.appendChild(enlace);
+    enlace.click();
+    document.body.removeChild(enlace);
+    URL.revokeObjectURL(url);
+  }
+
+  function generarSvgPieza() {
+    const logoSvg = RUTA_LOGO_CAMPUSLA
+      ? `<rect x="380" y="28" width="140" height="58" rx="8" fill="#0f172a" />
+         <image href="${escaparXml(RUTA_LOGO_CAMPUSLA)}" x="388" y="34" width="124" height="46" preserveAspectRatio="xMidYMid meet" />`
+      : "";
+
+    return `<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1100" viewBox="0 0 900 1100">
+  <rect width="900" height="1100" fill="#ffffff" />
+  ${logoSvg}
+
+  <text x="450" y="135" text-anchor="middle" fill="#84cc16" font-family="system-ui, sans-serif" font-size="26" font-weight="800" text-decoration="underline">
+    EL PORTAL DE CERTIFICACIÓN MÁS GRANDE DE LATAM
+  </text>
+  <line x1="175" y1="145" x2="725" y2="145" stroke="#facc15" stroke-width="5" />
+
+  <text x="450" y="220" text-anchor="middle" font-family="system-ui, sans-serif" font-size="42" font-weight="800">
+    <tspan fill="#0284c7">Certifica</tspan>
+    <tspan fill="#0f172a"> · </tspan>
+    <tspan fill="#f97316">Homologa en la U</tspan>
+    <tspan fill="#0f172a"> · </tspan>
+    <tspan fill="#ec4899">Gradúate</tspan>
+  </text>
+
+  <text x="450" y="275" text-anchor="middle" fill="#475569" font-family="system-ui, sans-serif" font-size="18">
+    conecta con gente de todo el planeta
+  </text>
+  <text x="450" y="310" text-anchor="middle" fill="#475569" font-family="system-ui, sans-serif" font-size="16">
+    Únete y certifica con las mejores universidades de Colombia y el mundo
+  </text>
+
+  <text x="230" y="390" text-anchor="middle" fill="#0f172a" font-family="system-ui, sans-serif" font-size="18" font-weight="700" text-decoration="underline">Cursos</text>
+  <text x="340" y="390" text-anchor="middle" fill="#0f172a" font-family="system-ui, sans-serif" font-size="18" font-weight="700" text-decoration="underline">Idiomas</text>
+  <text x="450" y="390" text-anchor="middle" fill="#0f172a" font-family="system-ui, sans-serif" font-size="18" font-weight="700" text-decoration="underline">Finanzas</text>
+  <text x="560" y="390" text-anchor="middle" fill="#0f172a" font-family="system-ui, sans-serif" font-size="18" font-weight="700" text-decoration="underline">Trámites</text>
+  <text x="675" y="390" text-anchor="middle" fill="#0f172a" font-family="system-ui, sans-serif" font-size="18" font-weight="700" text-decoration="underline">Certificaciones</text>
+
+  <text x="450" y="470" text-anchor="middle" fill="#475569" font-family="system-ui, sans-serif" font-size="17">
+    Red social profesional · Conecta con estudiantes y docentes
+  </text>
+
+  <rect x="310" y="530" width="280" height="54" rx="8" fill="#eab308" />
+  <text x="450" y="564" text-anchor="middle" fill="#0f172a" font-family="system-ui, sans-serif" font-size="20" font-weight="800">
+    REGÍSTRATE GRATIS
+  </text>
+
+  <text x="450" y="630" text-anchor="middle" fill="#0f172a" font-family="system-ui, sans-serif" font-size="20" font-weight="700">
+    www.campuslatinoamerica.edu.co
+  </text>
+
+  <text x="450" y="880" text-anchor="middle" fill="#0f172a" font-family="system-ui, sans-serif" font-size="24" font-weight="800">
+    De Clase Mundial
+  </text>
+  <text x="450" y="920" text-anchor="middle" fill="#475569" font-family="system-ui, sans-serif" font-size="19">
+    Es gratis y siempre lo será
+  </text>
+</svg>`;
+  }
+
+  if (btnDescargar) {
+    btnDescargar.addEventListener("click", function () {
+      const svgData = generarSvgPieza();
+      descargarArchivo("pieza-campusla.svg", svgData, "image/svg+xml;charset=utf-8");
+      if (estadoEl) {
+        estadoEl.textContent = "Pieza descargada como pieza-campusla.svg con logocampus2.jpg.";
+      }
+    });
+  }
+})();
+```[cite: 15]
+
+Listo para pegar y darle commit, parcero.
+
+Vidi midi vici.
+Ad aspera ad astra.
+If there is a will there is a way.
