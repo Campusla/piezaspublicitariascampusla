@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CampusLA — Pieza Promocional Vocacional</title>
+  <title>CampusLA — www.campuslatinoamerica.edu.co</title>
   <style>
     .campusla-pieza-wrap,
     .campusla-pieza-wrap * {
@@ -13,18 +13,16 @@
     }
 
     .campusla-pieza-wrap {
-      --bg-page: #f1f5f9;
+      --bg-page: #f8fafc;
       --surface: #ffffff;
       --ink-main: #0f172a;
       --ink-muted: #475569;
-      --lime-bright: #22c55e;
-      --accent-yellow: #facc15;
-      --rubik-pink: #ec4899;
-      --rubik-lime: #65a30d;
-      --rubik-blue: #0284c7;
-      --rubik-orange: #f97316;
-      --rubik-yellow: #eab308;
-      --rubik-purple: #8b5cf6;
+      --brand-yellow: #facc15;
+      --brand-amber: #eab308;
+      --brand-pink: #f43f5e;
+      --brand-blue: #2563eb;
+      --brand-purple: #6366f1;
+      --brand-dark: #0f172a;
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background-color: var(--bg-page);
       color: var(--ink-main);
@@ -36,7 +34,7 @@
 
     .campusla-pieza-wrap .page-wrapper {
       width: 100%;
-      max-width: 560px;
+      max-width: 600px;
     }
 
     .campusla-pieza-wrap .top-bar {
@@ -44,263 +42,260 @@
       justify-content: space-between;
       align-items: center;
       gap: 10px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       flex-wrap: wrap;
     }
 
-    .campusla-pieza-wrap .badge-tag {
-      font-size: 0.75rem;
+    .campusla-pieza-wrap .domain-top {
+      font-size: 0.85rem;
       font-weight: 800;
-      letter-spacing: 0.04em;
       color: var(--ink-main);
+      letter-spacing: 0.01em;
     }
 
     .campusla-pieza-wrap .btn-download {
-      background-color: var(--rubik-blue);
+      background-color: var(--brand-blue);
       color: #ffffff;
       border: none;
-      border-radius: 6px;
-      padding: 9px 16px;
-      font-size: 0.85rem;
+      border-radius: 999px;
+      padding: 8px 16px;
+      font-size: 0.8rem;
       font-weight: 700;
       cursor: pointer;
     }
 
     .campusla-pieza-wrap .btn-download:hover {
-      background-color: #0369a1;
+      background-color: #1d4ed8;
     }
 
     .campusla-pieza-wrap .pieza-card {
       background-color: var(--surface);
-      border-radius: 10px;
+      border-radius: 14px;
       padding: 24px 20px;
-      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.07);
+    }
+
+    .campusla-pieza-wrap .domain-banner {
       text-align: center;
-    }
-
-    .campusla-pieza-wrap .front-header-sim {
-      background-color: #000000;
-      border-bottom: 3px solid var(--lime-bright);
-      border-radius: 8px;
-      padding: 10px 14px;
-      margin-bottom: 18px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-    }
-
-    .campusla-pieza-wrap .logo-campus-front {
-      color: #ffffff;
-      font-size: 1.05rem;
-      font-weight: 900;
-      letter-spacing: 0.03em;
-      display: inline-flex;
-      align-items: center;
-    }
-
-    .campusla-pieza-wrap .logo-la-pill {
-      background-color: var(--lime-bright);
-      color: #000000;
-      padding: 1px 6px;
-      border-radius: 4px;
-      margin-left: 2px;
-      font-weight: 900;
-    }
-
-    .campusla-pieza-wrap .hero-titulo {
-      font-size: 1.65rem;
-      font-weight: 900;
-      color: var(--ink-main);
-      line-height: 1.15;
-    }
-
-    .campusla-pieza-wrap .hero-subtitulo {
-      font-size: 1.15rem;
-      font-weight: 900;
-      color: var(--lime-bright);
-      margin-top: 4px;
-      margin-bottom: 14px;
-      text-decoration: underline;
-      text-decoration-color: var(--accent-yellow);
-      text-decoration-thickness: 3px;
-      text-underline-offset: 4px;
-    }
-
-    .campusla-pieza-wrap .vocacion-frase {
-      font-size: 0.85rem;
-      font-weight: 700;
-      color: var(--ink-main);
-      margin-bottom: 14px;
-      line-height: 1.45;
-    }
-
-    .campusla-pieza-wrap .pilares-row {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 8px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--brand-blue);
       margin-bottom: 14px;
     }
 
-    .campusla-pieza-wrap .pilar-chip {
+    .campusla-pieza-wrap .kicker-ia {
       font-size: 0.72rem;
       font-weight: 800;
-      padding: 5px 11px;
+      letter-spacing: 0.04em;
+      color: var(--ink-main);
+      margin-bottom: 8px;
+    }
+
+    .campusla-pieza-wrap .kicker-dot {
+      color: var(--brand-amber);
+    }
+
+    .campusla-pieza-wrap .hero-headline {
+      font-size: 1.45rem;
+      font-weight: 900;
+      line-height: 1.18;
+      color: var(--ink-main);
+      margin-bottom: 10px;
+    }
+
+    .campusla-pieza-wrap .hl-yellow {
+      background-color: var(--brand-yellow);
+      padding: 0 6px;
+      border-radius: 4px;
+      color: var(--ink-main);
+    }
+
+    .campusla-pieza-wrap .hl-pink {
+      color: var(--brand-pink);
+    }
+
+    .campusla-pieza-wrap .subcopy-vocacional {
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+      line-height: 1.45;
+      margin-bottom: 14px;
+    }
+
+    .campusla-pieza-wrap .btn-pill-yellow {
+      display: inline-block;
+      background-color: var(--brand-yellow);
+      color: var(--ink-main);
+      border: none;
       border-radius: 999px;
-      color: #ffffff;
+      padding: 10px 20px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+      margin-bottom: 18px;
     }
 
-    .campusla-pieza-wrap .chip-certifica { background-color: var(--lime-bright); color: #052e16; }
-    .campusla-pieza-wrap .chip-homologa { background-color: var(--rubik-blue); }
-    .campusla-pieza-wrap .chip-trabaja { background-color: #0f172a; }
-    .campusla-pieza-wrap .chip-viaja { background-color: var(--rubik-orange); }
-    .campusla-pieza-wrap .chip-gana { background-color: var(--rubik-pink); }
-
-    .campusla-pieza-wrap .ecosistema-bloque {
-      background-color: #f8fafc;
-      border-radius: 8px;
-      padding: 14px 12px;
-      margin-bottom: 16px;
-      text-align: left;
+    .campusla-pieza-wrap .btn-pill-yellow:hover {
+      background-color: var(--brand-amber);
     }
 
-    .campusla-pieza-wrap .ecosistema-titulo {
-      font-size: 0.78rem;
+    .campusla-pieza-wrap .panel-especializado {
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 16px;
+      background-color: #ffffff;
+      margin-bottom: 18px;
+    }
+
+    .campusla-pieza-wrap .panel-title {
+      font-size: 0.9rem;
       font-weight: 800;
       color: var(--ink-main);
-      text-align: center;
-      margin-bottom: 10px;
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
+      margin-bottom: 3px;
     }
 
-    .campusla-pieza-wrap .ecosistema-grid {
-      list-style: none;
+    .campusla-pieza-wrap .panel-sub {
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+      margin-bottom: 12px;
+    }
+
+    .campusla-pieza-wrap .panel-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 8px 12px;
+      gap: 10px;
+      margin-bottom: 12px;
     }
 
-    .campusla-pieza-wrap .eco-item {
-      font-size: 0.74rem;
-      font-weight: 700;
-      color: var(--ink-main);
-      border-left: 3px solid var(--rubik-blue);
-      padding-left: 8px;
-    }
-
-    .campusla-pieza-wrap .eco-item:nth-child(2) { border-left-color: var(--rubik-orange); }
-    .campusla-pieza-wrap .eco-item:nth-child(3) { border-left-color: var(--rubik-pink); }
-    .campusla-pieza-wrap .eco-item:nth-child(4) { border-left-color: var(--lime-bright); }
-    .campusla-pieza-wrap .eco-item:nth-child(5) { border-left-color: var(--rubik-purple); }
-    .campusla-pieza-wrap .eco-item:nth-child(6) { border-left-color: var(--rubik-yellow); }
-    .campusla-pieza-wrap .eco-item:nth-child(7) { border-left-color: var(--rubik-blue); }
-    .campusla-pieza-wrap .eco-item:nth-child(8) { border-left-color: var(--rubik-orange); }
-
-    .campusla-pieza-wrap .cta-zona {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 16px;
-    }
-
-    .campusla-pieza-wrap .btn-registro-plano {
-      background-color: var(--lime-bright);
-      color: #052e16;
+    .campusla-pieza-wrap .specialist-btn {
       border: none;
-      border-radius: 6px;
-      padding: 11px 22px;
-      font-size: 0.85rem;
-      font-weight: 900;
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-align: center;
       cursor: pointer;
     }
 
-    .campusla-pieza-wrap .url-campusla {
-      font-size: 0.78rem;
+    .campusla-pieza-wrap .sp-dario {
+      background-color: var(--brand-yellow);
+      color: var(--ink-main);
+    }
+
+    .campusla-pieza-wrap .sp-daniel {
+      background-color: var(--brand-pink);
+      color: #ffffff;
+    }
+
+    .campusla-pieza-wrap .sp-maria {
+      background-color: var(--brand-purple);
+      color: #ffffff;
+    }
+
+    .campusla-pieza-wrap .sp-estefania {
+      background-color: var(--brand-dark);
+      color: #ffffff;
+    }
+
+    .campusla-pieza-wrap .panel-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.68rem;
       font-weight: 700;
-      color: var(--ink-main);
-    }
-
-    .campusla-pieza-wrap .pieza-footer {
-      border-top: 1px solid #e2e8f0;
-      padding-top: 12px;
-    }
-
-    .campusla-pieza-wrap .footer-clase-mundial {
-      font-size: 0.85rem;
-      font-weight: 800;
-      color: var(--ink-main);
-    }
-
-    .campusla-pieza-wrap .footer-gratis {
-      font-size: 0.75rem;
       color: var(--ink-muted);
-      margin-top: 2px;
+    }
+
+    .campusla-pieza-wrap .bienestar-box {
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 18px 16px;
+      text-align: center;
+      background-color: #ffffff;
+    }
+
+    .campusla-pieza-wrap .tag-bienestar {
+      display: inline-block;
+      background-color: var(--brand-yellow);
+      color: var(--ink-main);
+      font-size: 0.66rem;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .campusla-pieza-wrap .bienestar-title {
+      font-size: 1.05rem;
+      font-weight: 900;
+      color: var(--ink-main);
+      margin-bottom: 6px;
+    }
+
+    .campusla-pieza-wrap .bienestar-copy {
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      line-height: 1.45;
+      margin-bottom: 14px;
     }
 
     .campusla-pieza-wrap .estado-msg {
       margin-top: 10px;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       color: var(--ink-muted);
       text-align: center;
     }
   </style>
 </head>
 <body>
-  <section class="campusla-pieza-wrap" aria-label="Pieza promocional vocacional CampusLA">
+  <section class="campusla-pieza-wrap" aria-label="Pieza CampusLA vocacional y especialistas">
     <main class="page-wrapper">
       <header class="top-bar">
-        <span class="badge-tag">CAMPUSLA · ORIENTACIÓN VOCACIONAL Y ECOSISTEMA</span>
+        <span class="domain-top">www.campuslatinoamerica.edu.co</span>
         <button type="button" id="btn-descargar-pieza" class="btn-download">
           Descargar pieza
         </button>
       </header>
 
-      <section id="pieza-campusla" class="pieza-card" aria-label="Tarjeta vocacional CampusLA">
-        <div class="front-header-sim" aria-hidden="true">
-          <span class="logo-campus-front">CAMPUS<span class="logo-la-pill">LA</span></span>
-        </div>
+      <section id="pieza-campusla" class="pieza-card" aria-label="Tarjeta CampusLA">
+        <p class="domain-banner">www.campuslatinoamerica.edu.co</p>
 
-        <h1 class="hero-titulo">Campus LATAM</h1>
-        <p class="hero-subtitulo">¡DE CLASE MUNDIAL!</p>
+        <p class="kicker-ia">CAMPUSLA <span class="kicker-dot">•</span> RED DE INTELIGENCIA ARTIFICIAL Y VOCACIÓN</p>
 
-        <p class="vocacion-frase">
-          Descubre para qué eres bueno, certifica tu talento, homologa en la U y conéctate con estudiantes y docentes de todo el mundo.
+        <h1 class="hero-headline">
+          ESPECIALISTAS <span class="hl-yellow">DISPONIBLES</span> CON EL ESTÁNDAR <span class="hl-pink">24/7</span>
+        </h1>
+
+        <p class="subcopy-vocacional">
+          Descubre tu vocación y selecciona un área de consulta especializada para interactuar directamente con nuestros asistentes expertos en tiempo real.
         </p>
 
-        <div class="pilares-row">
-          <span class="pilar-chip chip-certifica">CERTIFICA</span>
-          <span class="pilar-chip chip-homologa">HOMOLOGA</span>
-          <span class="pilar-chip chip-trabaja">TRABAJA</span>
-          <span class="pilar-chip chip-viaja">VIAJA</span>
-          <span class="pilar-chip chip-gana">GANA DINERO</span>
+        <button type="button" class="btn-pill-yellow">Consulta en vivo con especialista IA 24/7</button>
+
+        <div class="panel-especializado">
+          <p class="panel-title">Panel Especializado</p>
+          <p class="panel-sub">consultas, medicina, veterinaria, finanzas y libros de todos los temas.</p>
+
+          <div class="panel-grid">
+            <button type="button" class="specialist-btn sp-dario">Bibliotecario Darío</button>
+            <button type="button" class="specialist-btn sp-daniel">Dr Médico. Daniel</button>
+            <button type="button" class="specialist-btn sp-maria">Veterinaria. María</button>
+            <button type="button" class="specialist-btn sp-estefania">Estefania Asesora financiera</button>
+          </div>
+
+          <div class="panel-meta">
+            <span>Ecosistema activo CampusLA</span>
+            <span>SOPORTE 24/7</span>
+          </div>
         </div>
 
-        <div class="ecosistema-bloque">
-          <p class="ecosistema-titulo">Todo lo que tienes en CampusLA</p>
-          <ul class="ecosistema-grid">
-            <li class="eco-item">Certificaciones internacionales e idiomas</li>
-            <li class="eco-item">Cursos gratuitos y preparación CNSC</li>
-            <li class="eco-item">Red social, chat, muro y descubrimiento</li>
-            <li class="eco-item">Fintech, pagos y servicios (Punto Pay)</li>
-            <li class="eco-item">Herramientas PDF y generador de contratos</li>
-            <li class="eco-item">Compras masivas y convenios/SECOP</li>
-            <li class="eco-item">Asistentes interactivos y tour guiado</li>
-            <li class="eco-item">Homologación y proyección global</li>
-          </ul>
+        <div class="bienestar-box">
+          <span class="tag-bienestar">AYUDA PSICOLÓGICA &amp; BIENESTAR</span>
+          <h2 class="bienestar-title">No estás solo, puedes recibir <span class="hl-yellow">acompañamiento</span></h2>
+          <p class="bienestar-copy">
+            Un espacio seguro de escucha activa, orientación vocacional y apoyo emocional guiado por Sarah N para equilibrar tu camino con total confidencialidad.
+          </p>
+          <button type="button" class="btn-pill-yellow">Conéctate con Sarah N →</button>
         </div>
-
-        <div class="cta-zona">
-          <button type="button" class="btn-registro-plano">REGÍSTRATE GRATIS</button>
-          <span class="url-campusla">www.campuslatinoamerica.edu.co</span>
-        </div>
-
-        <footer class="pieza-footer">
-          <p class="footer-clase-mundial">De Clase Mundial</p>
-          <p class="footer-gratis">Es gratis y siempre lo será</p>
-        </footer>
       </section>
 
       <p id="estado-descarga" class="estado-msg" role="status"></p>
@@ -308,7 +303,7 @@
   </section>
 
   <script>
-    (function iniciarPiezaVocacionalCampusLA() {
+    (function iniciarPiezaCampusLA() {
       const contenedor = document.querySelector(".campusla-pieza-wrap");
       if (!contenedor) return;
 
@@ -327,76 +322,113 @@
         URL.revokeObjectURL(url);
       }
 
-      function generarSvgVocacional() {
+      function generarSvgCampusLA() {
         return `<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1150" viewBox="0 0 900 1150">
-  <rect width="900" height="1150" fill="#ffffff" />
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1120" viewBox="0 0 900 1120">
+  <rect width="900" height="1120" fill="#ffffff" />
 
-  <!-- Encabezado estilo front CAMPUS LA -->
-  <rect x="0" y="0" width="900" height="72" fill="#000000" />
-  <line x1="0" y1="72" x2="900" y2="72" stroke="#22c55e" stroke-width="4" />
-  <text x="415" y="45" text-anchor="end" fill="#ffffff" font-family="system-ui, sans-serif" font-size="26" font-weight="900">CAMPUS</text>
-  <rect x="422" y="21" width="44" height="32" rx="6" fill="#22c55e" />
-  <text x="444" y="45" text-anchor="middle" fill="#000000" font-family="system-ui, sans-serif" font-size="22" font-weight="900">LA</text>
-
-  <!-- Título y subtítulo estilo front -->
-  <text x="450" y="140" text-anchor="middle" fill="#0f172a" font-family="system-ui, sans-serif" font-size="44" font-weight="900">Campus LATAM</text>
-  <text x="450" y="185" text-anchor="middle" fill="#22c55e" font-family="system-ui, sans-serif" font-size="30" font-weight="900" text-decoration="underline">¡DE CLASE MUNDIAL!</text>
-  <line x1="285" y1="196" x2="615" y2="196" stroke="#facc15" stroke-width="5" />
-
-  <!-- Frase vocacional -->
-  <text x="450" y="245" text-anchor="middle" fill="#0f172a" font-family="system-ui, sans-serif" font-size="19" font-weight="700">
-    Descubre para qué eres bueno, certifica tu talento, homologa en la U
-  </text>
-  <text x="450" y="275" text-anchor="middle" fill="#0f172a" font-family="system-ui, sans-serif" font-size="19" font-weight="700">
-    y conéctate con estudiantes y docentes de todo el mundo.
+  <!-- Dominio arriba -->
+  <text x="450" y="46" text-anchor="middle" fill="#2563eb" font-family="system-ui, sans-serif" font-size="18" font-weight="800">
+    www.campuslatinoamerica.edu.co
   </text>
 
-  <!-- Chips pilares -->
-  <rect x="135" y="310" width="120" height="36" rx="18" fill="#22c55e" />
-  <text x="195" y="334" text-anchor="middle" fill="#052e16" font-family="system-ui, sans-serif" font-size="14" font-weight="800">CERTIFICA</text>
+  <!-- Kicker -->
+  <text x="110" y="95" fill="#0f172a" font-family="system-ui, sans-serif" font-size="15" font-weight="800">
+    CAMPUSLA • RED DE INTELIGENCIA ARTIFICIAL Y VOCACIÓN
+  </text>
 
-  <rect x="268" y="310" width="125" height="36" rx="18" fill="#0284c7" />
-  <text x="330" y="334" text-anchor="middle" fill="#ffffff" font-family="system-ui, sans-serif" font-size="14" font-weight="800">HOMOLOGA</text>
+  <!-- Titular principal con amarillo y rosa -->
+  <text x="110" y="142" fill="#0f172a" font-family="system-ui, sans-serif" font-size="32" font-weight="900">
+    ESPECIALISTAS
+  </text>
+  <rect x="335" y="114" width="215" height="36" rx="6" fill="#facc15" />
+  <text x="442" y="142" text-anchor="middle" fill="#0f172a" font-family="system-ui, sans-serif" font-size="30" font-weight="900">
+    DISPONIBLES
+  </text>
+  <text x="110" y="182" fill="#0f172a" font-family="system-ui, sans-serif" font-size="32" font-weight="900">
+    CON EL ESTÁNDAR <tspan fill="#f43f5e">24/7</tspan>
+  </text>
 
-  <rect x="406" y="310" width="110" height="36" rx="18" fill="#0f172a" />
-  <text x="461" y="334" text-anchor="middle" fill="#ffffff" font-family="system-ui, sans-serif" font-size="14" font-weight="800">TRABAJA</text>
+  <!-- Copy vocacional -->
+  <text x="110" y="222" fill="#475569" font-family="system-ui, sans-serif" font-size="17">
+    Descubre tu vocación y selecciona un área de consulta especializada para
+  </text>
+  <text x="110" y="246" fill="#475569" font-family="system-ui, sans-serif" font-size="17">
+    interactuar directamente con nuestros asistentes expertos en tiempo real.
+  </text>
 
-  <rect x="529" y="310" width="95" height="36" rx="18" fill="#f97316" />
-  <text x="576" y="334" text-anchor="middle" fill="#ffffff" font-family="system-ui, sans-serif" font-size="14" font-weight="800">VIAJA</text>
+  <!-- Botón amarillo pill -->
+  <rect x="110" y="272" width="335" height="44" rx="22" fill="#facc15" />
+  <text x="277" y="300" text-anchor="middle" fill="#0f172a" font-family="system-ui, sans-serif" font-size="15" font-weight="800">
+    Consulta en vivo con especialista IA 24/7
+  </text>
 
-  <rect x="637" y="310" width="135" height="36" rx="18" fill="#ec4899" />
-  <text x="704" y="334" text-anchor="middle" fill="#ffffff" font-family="system-ui, sans-serif" font-size="14" font-weight="800">GANA DINERO</text>
+  <!-- Panel Especializado -->
+  <rect x="110" y="345" width="680" height="235" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="2" />
+  <text x="135" y="380" fill="#0f172a" font-family="system-ui, sans-serif" font-size="20" font-weight="800">
+    Panel Especializado
+  </text>
+  <text x="135" y="404" fill="#475569" font-family="system-ui, sans-serif" font-size="14">
+    consultas, medicina, veterinaria, finanzas y libros de todos los temas.
+  </text>
 
-  <!-- Ecosistema CampusLA -->
-  <rect x="90" y="380" width="720" height="330" rx="12" fill="#f8fafc" />
-  <text x="450" y="418" text-anchor="middle" fill="#0f172a" font-family="system-ui, sans-serif" font-size="18" font-weight="900">TODO LO QUE TIENES EN CAMPUSLA</text>
+  <rect x="135" y="425" width="305" height="42" rx="8" fill="#facc15" />
+  <text x="287" y="451" text-anchor="middle" fill="#0f172a" font-family="system-ui, sans-serif" font-size="15" font-weight="800">
+    Bibliotecario Darío
+  </text>
 
-  <text x="130" y="465" fill="#0f172a" font-family="system-ui, sans-serif" font-size="16" font-weight="700">• Certificaciones internacionales e idiomas</text>
-  <text x="130" y="505" fill="#0f172a" font-family="system-ui, sans-serif" font-size="16" font-weight="700">• Cursos gratuitos y preparación CNSC</text>
-  <text x="130" y="545" fill="#0f172a" font-family="system-ui, sans-serif" font-size="16" font-weight="700">• Red social, chat, muro y descubrimiento</text>
-  <text x="130" y="585" fill="#0f172a" font-family="system-ui, sans-serif" font-size="16" font-weight="700">• Fintech, pagos y servicios (Punto Pay)</text>
-  <text x="130" y="625" fill="#0f172a" font-family="system-ui, sans-serif" font-size="16" font-weight="700">• Herramientas PDF y generador de contratos</text>
-  <text x="130" y="665" fill="#0f172a" font-family="system-ui, sans-serif" font-size="16" font-weight="700">• Compras masivas, convenios y tour guiado</text>
+  <rect x="455" y="425" width="315" height="42" rx="8" fill="#f43f5e" />
+  <text x="612" y="451" text-anchor="middle" fill="#ffffff" font-family="system-ui, sans-serif" font-size="15" font-weight="800">
+    Dr Médico. Daniel
+  </text>
 
-  <!-- CTA -->
-  <rect x="305" y="750" width="290" height="54" rx="8" fill="#22c55e" />
-  <text x="450" y="784" text-anchor="middle" fill="#052e16" font-family="system-ui, sans-serif" font-size="20" font-weight="900">REGÍSTRATE GRATIS</text>
+  <rect x="135" y="480" width="305" height="42" rx="8" fill="#6366f1" />
+  <text x="287" y="506" text-anchor="middle" fill="#ffffff" font-family="system-ui, sans-serif" font-size="15" font-weight="800">
+    Veterinaria. María
+  </text>
 
-  <text x="450" y="845" text-anchor="middle" fill="#0f172a" font-family="system-ui, sans-serif" font-size="20" font-weight="700">www.campuslatinoamerica.edu.co</text>
+  <rect x="455" y="480" width="315" height="42" rx="8" fill="#0f172a" />
+  <text x="612" y="506" text-anchor="middle" fill="#ffffff" font-family="system-ui, sans-serif" font-size="15" font-weight="800">
+    Estefania Asesora financiera
+  </text>
 
-  <!-- Cierre -->
-  <text x="450" y="990" text-anchor="middle" fill="#0f172a" font-family="system-ui, sans-serif" font-size="24" font-weight="800">De Clase Mundial</text>
-  <text x="450" y="1030" text-anchor="middle" fill="#475569" font-family="system-ui, sans-serif" font-size="19">Es gratis y siempre lo será</text>
+  <text x="135" y="556" fill="#475569" font-family="system-ui, sans-serif" font-size="13" font-weight="700">
+    Ecosistema activo CampusLA
+  </text>
+  <text x="770" y="556" text-anchor="end" fill="#475569" font-family="system-ui, sans-serif" font-size="13" font-weight="700">
+    SOPORTE 24/7
+  </text>
+
+  <!-- Bloque Bienestar / Sarah N -->
+  <rect x="110" y="615" width="680" height="270" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="2" />
+  <rect x="335" y="640" width="230" height="28" rx="14" fill="#facc15" />
+  <text x="450" y="659" text-anchor="middle" fill="#0f172a" font-family="system-ui, sans-serif" font-size="12" font-weight="900">
+    AYUDA PSICOLÓGICA &amp; BIENESTAR
+  </text>
+
+  <text x="450" y="704" text-anchor="middle" fill="#0f172a" font-family="system-ui, sans-serif" font-size="24" font-weight="900">
+    No estás solo, puedes recibir acompañamiento
+  </text>
+  <text x="450" y="738" text-anchor="middle" fill="#475569" font-family="system-ui, sans-serif" font-size="16">
+    Un espacio seguro de escucha activa, orientación vocacional y apoyo emocional
+  </text>
+  <text x="450" y="762" text-anchor="middle" fill="#475569" font-family="system-ui, sans-serif" font-size="16">
+    guiado por Sarah N para equilibrar tu camino con total confidencialidad.
+  </text>
+
+  <rect x="340" y="795" width="220" height="44" rx="22" fill="#facc15" />
+  <text x="450" y="822" text-anchor="middle" fill="#0f172a" font-family="system-ui, sans-serif" font-size="15" font-weight="800">
+    Conéctate con Sarah N →
+  </text>
 </svg>`;
       }
 
       if (btnDescargar) {
         btnDescargar.addEventListener("click", function () {
-          const svgData = generarSvgVocacional();
-          descargarArchivo("pieza-vocacional-campusla.svg", svgData, "image/svg+xml;charset=utf-8");
+          const svgData = generarSvgCampusLA();
+          descargarArchivo("pieza-campusla-panel.svg", svgData, "image/svg+xml;charset=utf-8");
           if (estadoEl) {
-            estadoEl.textContent = "Pieza vocacional descargada como pieza-vocacional-campusla.svg.";
+            estadoEl.textContent = "Pieza descargada como pieza-campusla-panel.svg.";
           }
         });
       }
