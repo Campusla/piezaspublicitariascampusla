@@ -5,14 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>CampusLA — El portal de certificación más grande de LATAM</title>
   <style>
-    .campusla-funnel-wrap,
-    .campusla-funnel-wrap * {
+    .campusla-pieza-wrap,
+    .campusla-pieza-wrap * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+      text-shadow: none !important;
+      background-image: none !important;
     }
 
-    .campusla-funnel-wrap {
+    .campusla-pieza-wrap {
       --bg-page: #f8fafc;
       --surface: #ffffff;
       --ink-main: #0f172a;
@@ -34,15 +38,16 @@
       width: 100%;
     }
 
-    .campusla-funnel-wrap .funnel-shell {
+    .campusla-pieza-wrap .pieza-shell {
       width: 100%;
-      max-width: 680px;
-    }
-
-    .campusla-funnel-wrap .top-domain-bar {
+      max-width: 720px;
       background-color: var(--surface);
       border: 1px solid var(--border-soft);
-      border-radius: 10px 10px 0 0;
+    }
+
+    .campusla-pieza-wrap .top-domain-bar {
+      background-color: var(--surface);
+      border-bottom: 1px solid var(--border-soft);
       padding: 8px 16px;
       display: flex;
       justify-content: space-between;
@@ -51,279 +56,204 @@
       flex-wrap: wrap;
     }
 
-    .campusla-funnel-wrap .domain-text {
+    .campusla-pieza-wrap .domain-text {
       font-size: 0.8rem;
       font-weight: 800;
       color: var(--brand-blue);
       text-decoration: none;
     }
 
-    .campusla-funnel-wrap .top-cta-pill {
+    .campusla-pieza-wrap .top-cta-pill {
       background-color: var(--brand-yellow);
       color: var(--ink-main);
-      border: none;
-      border-radius: 999px;
+      border: 1px solid var(--ink-main);
       padding: 5px 12px;
       font-size: 0.72rem;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    .campusla-funnel-wrap .campusla-front-nav {
-      background-color: #090d16;
-      color: #ffffff;
-      padding: 12px 16px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .campusla-funnel-wrap .front-brand-group {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
-
-    .campusla-funnel-wrap .front-logo-txt {
-      font-size: 1rem;
       font-weight: 900;
       letter-spacing: 0.04em;
-      color: #ffffff;
-    }
-
-    .campusla-funnel-wrap .front-logo-txt span {
-      color: var(--brand-yellow);
-    }
-
-    .campusla-funnel-wrap .front-nav-links {
-      display: flex;
-      gap: 10px;
-      font-size: 0.74rem;
-      color: #cbd5e1;
-      flex-wrap: wrap;
-    }
-
-    .campusla-funnel-wrap .front-nav-links a {
-      color: #cbd5e1;
-      text-decoration: none;
-      font-weight: 600;
-    }
-
-    .campusla-funnel-wrap .front-nav-actions {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
-    .campusla-funnel-wrap .nav-btn-orange {
-      background-color: var(--brand-orange);
-      color: #ffffff;
-      border: none;
-      border-radius: 5px;
-      padding: 5px 9px;
-      font-size: 0.7rem;
-      font-weight: 800;
+      text-transform: uppercase;
       cursor: pointer;
     }
 
-    .campusla-funnel-wrap .nav-btn-dark {
-      background-color: #1e293b;
-      color: #ffffff;
-      border: 1px solid #334155;
-      border-radius: 5px;
-      padding: 5px 9px;
-      font-size: 0.7rem;
-      font-weight: 700;
+    .campusla-pieza-wrap .barra-negra-campusla {
+      background-color: #090d16;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+    }
+
+    .campusla-pieza-wrap .btn-barra-campusla {
+      background-color: var(--brand-yellow);
+      color: #090d16;
+      border: 1px solid var(--brand-yellow);
+      padding: 6px 14px;
+      font-size: 0.85rem;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
       cursor: pointer;
     }
 
-    .campusla-funnel-wrap .funnel-body {
-      background-color: var(--surface);
-      border: 1px solid var(--border-soft);
-      border-top: none;
-      border-radius: 0 0 12px 12px;
+    .campusla-pieza-wrap .pieza-cuerpo {
       padding: 24px 20px;
-      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.07);
     }
 
-    .campusla-funnel-wrap .hero-block {
+    .campusla-pieza-wrap .hero-centro {
       text-align: center;
-      margin-bottom: 18px;
+      margin-bottom: 20px;
     }
 
-    .campusla-funnel-wrap .main-title {
-      font-size: 1.55rem;
+    .campusla-pieza-wrap .titulo-principal {
+      font-size: 1.65rem;
       font-weight: 900;
       color: var(--ink-main);
-      line-height: 1.2;
       margin-bottom: 6px;
     }
 
-    .campusla-funnel-wrap .portal-copy {
-      font-size: 1.02rem;
+    .campusla-pieza-wrap .subtitulo-portal {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--ink-main);
+      margin-bottom: 14px;
+    }
+
+    .campusla-pieza-wrap .hl-amarillo {
+      background-color: var(--brand-yellow);
+      padding: 2px 7px;
+    }
+
+    .campusla-pieza-wrap .btn-plano-duro {
+      border: 1px solid var(--ink-main);
+      padding: 9px 14px;
+      font-size: 0.76rem;
+      font-weight: 900;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      line-height: 1.25;
+      transition: transform 0.08s ease;
+    }
+
+    .campusla-pieza-wrap .btn-plano-duro:active {
+      transform: translateY(1px);
+    }
+
+    .campusla-pieza-wrap .c-amarillo {
+      background-color: var(--brand-yellow);
+      color: var(--ink-main);
+    }
+
+    .campusla-pieza-wrap .c-azul {
+      background-color: var(--brand-blue);
+      color: #ffffff;
+    }
+
+    .campusla-pieza-wrap .c-rosa {
+      background-color: var(--brand-pink);
+      color: #ffffff;
+    }
+
+    .campusla-pieza-wrap .c-naranja {
+      background-color: var(--brand-orange);
+      color: #ffffff;
+    }
+
+    .campusla-pieza-wrap .c-morado {
+      background-color: var(--brand-purple);
+      color: #ffffff;
+    }
+
+    .campusla-pieza-wrap .c-lima {
+      background-color: var(--brand-lime);
+      color: #ffffff;
+    }
+
+    .campusla-pieza-wrap .c-oscuro {
+      background-color: var(--ink-main);
+      color: #ffffff;
+    }
+
+    .campusla-pieza-wrap .c-ambar {
+      background-color: var(--brand-amber);
+      color: var(--ink-main);
+    }
+
+    .campusla-pieza-wrap .bloque-red-latam {
+      background-color: #f8fafc;
+      border: 1px solid var(--border-soft);
+      padding: 16px;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .campusla-pieza-wrap .texto-red-latam {
+      font-size: 0.94rem;
       font-weight: 800;
       color: var(--ink-main);
       margin-bottom: 12px;
     }
 
-    .campusla-funnel-wrap .portal-hl {
-      background-color: var(--brand-yellow);
-      padding: 1px 6px;
-      border-radius: 4px;
-    }
-
-    .campusla-funnel-wrap .top-funnel-cta {
-      display: inline-block;
-      background-color: var(--brand-yellow);
-      color: var(--ink-main);
-      border: none;
-      border-radius: 999px;
-      padding: 9px 20px;
-      font-size: 0.82rem;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    .campusla-funnel-wrap .top-funnel-cta:hover {
-      background-color: var(--brand-amber);
-    }
-
-    .campusla-funnel-wrap .social-banner {
-      background-color: #f8fafc;
-      border: 1px solid var(--border-soft);
-      border-radius: 10px;
-      padding: 14px 16px;
-      margin-bottom: 18px;
-      text-align: center;
-    }
-
-    .campusla-funnel-wrap .social-copy {
-      font-size: 0.92rem;
-      font-weight: 800;
-      color: var(--ink-main);
-      margin-bottom: 10px;
-    }
-
-    .campusla-funnel-wrap .social-actions {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .campusla-funnel-wrap .react-btn {
-      border: 1px solid var(--border-soft);
-      background-color: var(--surface);
-      color: var(--ink-main);
-      font-size: 0.76rem;
-      font-weight: 700;
-      padding: 6px 12px;
-      border-radius: 6px;
-      cursor: pointer;
-    }
-
-    .campusla-funnel-wrap .react-btn.activa {
-      background-color: var(--brand-pink);
-      border-color: var(--brand-pink);
-      color: #ffffff;
-    }
-
-    .campusla-funnel-wrap .btn-unirme-red {
-      border: none;
-      background-color: var(--brand-blue);
-      color: #ffffff;
-      font-size: 0.78rem;
-      font-weight: 800;
-      padding: 6px 14px;
-      border-radius: 6px;
-      cursor: pointer;
-    }
-
-    .campusla-funnel-wrap .herramientas-section {
+    .campusla-pieza-wrap .seccion-bloque {
       margin-bottom: 20px;
     }
 
-    .campusla-funnel-wrap .herramientas-titulo {
-      font-size: 0.86rem;
-      font-weight: 800;
+    .campusla-pieza-wrap .seccion-titulo {
+      font-size: 0.84rem;
+      font-weight: 900;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
       color: var(--ink-main);
       text-align: center;
       margin-bottom: 10px;
     }
 
-    .campusla-funnel-wrap .herramientas-grid {
+    .campusla-pieza-wrap .grid-botones {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
       gap: 8px;
     }
 
-    .campusla-funnel-wrap .tool-btn {
-      border: none;
-      border-radius: 7px;
-      padding: 10px 12px;
-      font-size: 0.78rem;
-      font-weight: 800;
-      cursor: pointer;
-      text-align: center;
-    }
-
-    .campusla-funnel-wrap .tool-1 { background-color: var(--brand-yellow); color: var(--ink-main); }
-    .campusla-funnel-wrap .tool-2 { background-color: var(--brand-blue); color: #ffffff; }
-    .campusla-funnel-wrap .tool-3 { background-color: var(--brand-pink); color: #ffffff; }
-    .campusla-funnel-wrap .tool-4 { background-color: var(--brand-orange); color: #ffffff; }
-    .campusla-funnel-wrap .tool-5 { background-color: var(--brand-purple); color: #ffffff; }
-    .campusla-funnel-wrap .tool-6 { background-color: var(--brand-lime); color: #ffffff; }
-    .campusla-funnel-wrap .tool-7 { background-color: #0f172a; color: #ffffff; }
-    .campusla-funnel-wrap .tool-8 { background-color: #fef08a; color: var(--ink-main); }
-
-    .campusla-funnel-wrap .tool-feedback {
+    .campusla-pieza-wrap .estado-seleccion {
       margin-top: 10px;
       font-size: 0.78rem;
+      font-weight: 700;
       color: var(--ink-muted);
       text-align: center;
       min-height: 18px;
     }
 
-    .campusla-funnel-wrap .bottom-cta-zone {
+    .campusla-pieza-wrap .cierre-final {
       border-top: 1px solid var(--border-soft);
       padding-top: 18px;
       text-align: center;
     }
 
-    .campusla-funnel-wrap .btn-registro-cta {
-      background-color: var(--brand-yellow);
-      color: var(--ink-main);
-      border: none;
-      border-radius: 8px;
+    .campusla-pieza-wrap .btn-registro-grande {
       padding: 12px 24px;
-      font-size: 0.9rem;
-      font-weight: 900;
-      cursor: pointer;
+      font-size: 0.88rem;
       margin-bottom: 8px;
     }
 
-    .campusla-funnel-wrap .btn-registro-cta:hover {
-      background-color: var(--brand-amber);
-    }
-
-    .campusla-funnel-wrap .always-free-copy {
+    .campusla-pieza-wrap .siempre-gratis {
       font-size: 0.82rem;
       font-weight: 700;
       color: var(--ink-muted);
-      margin-bottom: 6px;
+      margin-bottom: 4px;
     }
 
-    .campusla-funnel-wrap .footer-domain-copy {
+    .campusla-pieza-wrap .dominio-pie {
       font-size: 0.85rem;
       font-weight: 800;
       color: var(--brand-blue);
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
-    .campusla-funnel-wrap .world-class-copy {
+    .campusla-pieza-wrap .clase-mundial {
       font-size: 1rem;
       font-weight: 900;
       color: var(--ink-main);
@@ -331,158 +261,123 @@
   </style>
 </head>
 <body>
-  <section class="campusla-funnel-wrap" aria-label="CampusLA funnel y comunidad">
-    <main class="funnel-shell">
+  <section class="campusla-pieza-wrap" aria-label="CampusLA portal de certificación y red social">
+    <main class="pieza-shell">
       <div class="top-domain-bar">
         <a href="https://www.campuslatinoamerica.edu.co" target="_blank" rel="noopener noreferrer" class="domain-text">
           www.campuslatinoamerica.edu.co
         </a>
-        <button type="button" class="top-cta-pill" data-action="registro">
+        <button type="button" class="top-cta-pill" data-destino="Registro gratuito">
           Regístrate gratis →
         </button>
       </div>
 
-      <header class="campusla-front-nav">
-        <div class="front-brand-group">
-          <span class="front-logo-txt">CAMPUS<span>LA</span></span>
-          <nav class="front-nav-links" aria-label="Navegación principal CampusLA">
-            <a href="#herramientas-campusla">Inicio</a>
-            <a href="#herramientas-campusla">Certificados</a>
-            <a href="#herramientas-campusla">Servicios</a>
-            <a href="#herramientas-campusla">Gana dinero</a>
-          </nav>
-        </div>
-        <div class="front-nav-actions">
-          <button type="button" class="nav-btn-orange" data-action="red">Conecta en Latam</button>
-          <button type="button" class="nav-btn-dark" data-action="herramientas">Compras Masivas</button>
-          <button type="button" class="nav-btn-dark" data-action="registro">Ayuda</button>
-        </div>
+      <header class="barra-negra-campusla" aria-label="Barra superior CampusLA">
+        <button type="button" class="btn-barra-campusla" data-destino="CampusLA">
+          CampusLA
+        </button>
       </header>
 
-      <section class="funnel-body">
-        <div class="hero-block">
-          <h1 class="main-title">CampusLA</h1>
-          <p class="portal-copy">
-            <span class="portal-hl">El portal de certificación más grande de LATAM</span>
+      <section class="pieza-cuerpo">
+        <div class="hero-centro">
+          <h1 class="titulo-principal">CampusLA</h1>
+          <p class="subtitulo-portal">
+            <span class="hl-amarillo">El portal de certificación más grande de LATAM</span>
           </p>
-          <button type="button" class="top-funnel-cta" data-action="registro">
+          <button type="button" class="btn-plano-duro c-amarillo" data-destino="Certificación gratuita">
             Empieza tu certificación gratis
           </button>
         </div>
 
-        <div class="social-banner">
-          <p class="social-copy">
+        <div class="bloque-red-latam">
+          <p class="texto-red-latam">
             Únete a la red social y conecta con miles de estudiantes de Latam
           </p>
-          <div class="social-actions">
-            <button type="button" class="react-btn" data-react="like">Like <span>0</span></button>
-            <button type="button" class="react-btn" data-react="funny">Funny <span>0</span></button>
-            <button type="button" class="react-btn" data-react="angry">Angry <span>0</span></button>
-            <button type="button" class="react-btn" data-react="enternece">Enternece <span>0</span></button>
-            <button type="button" class="btn-unirme-red" id="btn-unirme-red">Unirme a la red</button>
+          <button type="button" class="btn-plano-duro c-azul" id="btn-conectar-latam">
+            Unirme a la red de estudiantes
+          </button>
+        </div>
+
+        <div class="seccion-bloque">
+          <p class="seccion-titulo">Especialistas y Asistentes IA CampusLA</p>
+          <div class="grid-botones">
+            <button type="button" class="btn-plano-duro c-amarillo" data-item="Docente y Orientación Académica">Docente · Orientación</button>
+            <button type="button" class="btn-plano-duro c-rosa" data-item="Médico · Dr. Daniel">Médico · Dr. Daniel</button>
+            <button type="button" class="btn-plano-duro c-naranja" data-item="Veterinaria · Dra. María">Veterinaria · Dra. María</button>
+            <button type="button" class="btn-plano-duro c-morado" data-item="Bibliotecario · Darío">Bibliotecario · Darío</button>
+            <button type="button" class="btn-plano-duro c-oscuro" data-item="Finanzas · Estefanía">Finanzas · Estefanía</button>
+            <button type="button" class="btn-plano-duro c-lima" data-item="Bienestar y Vocación · Sarah N">Bienestar · Sarah N</button>
+            <button type="button" class="btn-plano-duro c-azul" data-item="Legal · Abogada Lina">Legal · Abogada Lina</button>
+            <button type="button" class="btn-plano-duro c-ambar" data-item="Guía · Lucía, César y Óscar">Guía · Lucía, César y Óscar</button>
           </div>
         </div>
 
-        <div id="herramientas-campusla" class="herramientas-section">
-          <p class="herramientas-titulo">Herramientas de CampusLA</p>
-          <div class="herramientas-grid">
-            <button type="button" class="tool-btn tool-1" data-tool="Certificaciones">Certificaciones</button>
-            <button type="button" class="tool-btn tool-2" data-tool="Cursos">Cursos</button>
-            <button type="button" class="tool-btn tool-3" data-tool="Idiomas">Idiomas</button>
-            <button type="button" class="tool-btn tool-4" data-tool="Homologación">Homologación</button>
-            <button type="button" class="tool-btn tool-5" data-tool="Red Social y Chat">Red Social y Chat</button>
-            <button type="button" class="tool-btn tool-6" data-tool="Finanzas y Pagos">Finanzas y Pagos</button>
-            <button type="button" class="tool-btn tool-7" data-tool="Contratos y PDF">Contratos y PDF</button>
-            <button type="button" class="tool-btn tool-8" data-tool="Convenios y SECOP">Convenios y SECOP</button>
+        <div class="seccion-bloque">
+          <p class="seccion-titulo">Herramientas de CampusLA</p>
+          <div class="grid-botones">
+            <button type="button" class="btn-plano-duro c-amarillo" data-item="Certificaciones">Certificaciones</button>
+            <button type="button" class="btn-plano-duro c-azul" data-item="Cursos">Cursos</button>
+            <button type="button" class="btn-plano-duro c-rosa" data-item="Idiomas">Idiomas</button>
+            <button type="button" class="btn-plano-duro c-naranja" data-item="Homologación">Homologación</button>
+            <button type="button" class="btn-plano-duro c-morado" data-item="Red Social y Chat">Red Social y Chat</button>
+            <button type="button" class="btn-plano-duro c-lima" data-item="Finanzas y Pagos">Finanzas y Pagos</button>
+            <button type="button" class="btn-plano-duro c-oscuro" data-item="Contratos y PDF">Contratos y PDF</button>
+            <button type="button" class="btn-plano-duro c-ambar" data-item="Convenios y SECOP">Convenios y SECOP</button>
           </div>
-          <p id="tool-feedback" class="tool-feedback" role="status"></p>
+          <p id="estado-seleccion" class="estado-seleccion" role="status"></p>
         </div>
 
-        <div class="bottom-cta-zone">
-          <button type="button" class="btn-registro-cta" id="btn-registro-final">
+        <div class="cierre-final">
+          <button type="button" class="btn-plano-duro c-amarillo btn-registro-grande" id="btn-registro-pie">
             REGÍSTRATE GRATIS
           </button>
-          <p class="always-free-copy">Es gratis y siempre lo será</p>
-          <p class="footer-domain-copy">www.campuslatinoamerica.edu.co</p>
-          <p class="world-class-copy">De Clase Mundial</p>
+          <p class="siempre-gratis">Es gratis y siempre lo será</p>
+          <p class="dominio-pie">www.campuslatinoamerica.edu.co</p>
+          <p class="clase-mundial">De Clase Mundial</p>
         </div>
       </section>
     </main>
   </section>
 
   <script>
-    (function iniciarFunnelCampusLA() {
-      const contenedor = document.querySelector(".campusla-funnel-wrap");
+    (function iniciarPiezaCampusLA() {
+      const contenedor = document.querySelector(".campusla-pieza-wrap");
       if (!contenedor) return;
 
-      const contadores = { like: 0, funny: 0, angry: 0, enternece: 0 };
-      let reaccionActiva = null;
+      const estadoEl = contenedor.querySelector("#estado-seleccion");
+      const btnConectar = contenedor.querySelector("#btn-conectar-latam");
+      const botonesItem = contenedor.querySelectorAll("[data-item]");
+      const botonesDestino = contenedor.querySelectorAll("[data-destino], #btn-registro-pie");
 
-      const botonesReact = contenedor.querySelectorAll(".react-btn");
-      const btnUnirme = contenedor.querySelector("#btn-unirme-red");
-      const botonesTool = contenedor.querySelectorAll(".tool-btn");
-      const feedbackEl = contenedor.querySelector("#tool-feedback");
-      const botonesRegistro = contenedor.querySelectorAll('[data-action="registro"], #btn-registro-final');
-
-      function actualizarReacciones() {
-        botonesReact.forEach(function (btn) {
-          const tipo = btn.getAttribute("data-react");
-          const spanNum = btn.querySelector("span");
-          if (spanNum && tipo) {
-            spanNum.textContent = String(contadores[tipo]);
-          }
-          if (reaccionActiva === tipo) {
-            btn.classList.add("activa");
-          } else {
-            btn.classList.remove("activa");
+      if (btnConectar) {
+        btnConectar.addEventListener("click", function () {
+          const conectado = btnConectar.getAttribute("data-conectado") === "true";
+          btnConectar.setAttribute("data-conectado", conectado ? "false" : "true");
+          btnConectar.textContent = conectado
+            ? "Unirme a la red de estudiantes"
+            : "Conectado con estudiantes de Latam";
+          if (estadoEl) {
+            estadoEl.textContent = conectado
+              ? "Vista previa de red pausada."
+              : "Red social activa: conecta con estudiantes de Latam en www.campuslatinoamerica.edu.co";
           }
         });
       }
 
-      botonesReact.forEach(function (btn) {
+      botonesItem.forEach(function (btn) {
         btn.addEventListener("click", function () {
-          const tipo = btn.getAttribute("data-react");
-          if (!tipo) return;
-          if (reaccionActiva === tipo) {
-            contadores[tipo] = Math.max(0, contadores[tipo] - 1);
-            reaccionActiva = null;
-          } else {
-            if (reaccionActiva) {
-              contadores[reaccionActiva] = Math.max(0, contadores[reaccionActiva] - 1);
-            }
-            contadores[tipo] += 1;
-            reaccionActiva = tipo;
-          }
-          actualizarReacciones();
-        });
-      });
-
-      if (btnUnirme) {
-        btnUnirme.addEventListener("click", function () {
-          const unido = btnUnirme.getAttribute("data-unido") === "true";
-          btnUnirme.setAttribute("data-unido", unido ? "false" : "true");
-          btnUnirme.textContent = unido ? "Unirme a la red" : "Conectado en Latam";
-          if (feedbackEl) {
-            feedbackEl.textContent = unido
-              ? "Saliste de la vista previa de red social."
-              : "Conectado a la red de estudiantes de Latam en CampusLA.";
-          }
-        });
-      }
-
-      botonesTool.forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          const nombreTool = btn.getAttribute("data-tool") || "Herramienta";
-          if (feedbackEl) {
-            feedbackEl.textContent = "Módulo seleccionado: " + nombreTool + " · www.campuslatinoamerica.edu.co";
+          const nombre = btn.getAttribute("data-item") || "Módulo";
+          if (estadoEl) {
+            estadoEl.textContent = "Seleccionado: " + nombre + " · www.campuslatinoamerica.edu.co";
           }
         });
       });
 
-      botonesRegistro.forEach(function (btn) {
+      botonesDestino.forEach(function (btn) {
         btn.addEventListener("click", function () {
-          if (feedbackEl) {
-            feedbackEl.textContent = "Ruta de registro gratuito activa en www.campuslatinoamerica.edu.co";
+          const destino = btn.getAttribute("data-destino") || "Registro gratuito";
+          if (estadoEl) {
+            estadoEl.textContent = destino + " en www.campuslatinoamerica.edu.co";
           }
         });
       });
