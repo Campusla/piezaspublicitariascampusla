@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>CampusLA — El portal de certificación más grande de LATAM</title>
   <style>
-    .campusla-poster-v8,
-    .campusla-poster-v8 * {
+    .campusla-poster-v10,
+    .campusla-poster-v10 * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
@@ -16,14 +16,13 @@
       background-image: none !important;
     }
 
-    .campusla-poster-v8 {
+    .campusla-poster-v10 {
       --bg-page: #f4f6f9;
       --surface: #ffffff;
       --ink-main: #0f172a;
       --ink-muted: #475569;
       --c-lime-neon: #a3e635;
       --c-pink: #ec4899;
-      --c-lime: #65a30d;
       --c-blue: #0284c7;
       --c-orange: #f97316;
       --c-yellow: #facc15;
@@ -40,14 +39,14 @@
       width: 100%;
     }
 
-    .campusla-poster-v8 .toolbar-descarga {
+    .campusla-poster-v10 .toolbar-descarga {
       width: 100%;
       max-width: 780px;
       display: flex;
       justify-content: flex-end;
     }
 
-    .campusla-poster-v8 .btn-descargar-png {
+    .campusla-poster-v10 .btn-descargar-png {
       background-color: var(--c-lime-neon);
       color: var(--c-dark);
       border: none;
@@ -59,14 +58,14 @@
       cursor: pointer;
     }
 
-    .campusla-poster-v8 .poster-marco {
+    .campusla-poster-v10 .poster-marco {
       width: 100%;
       max-width: 780px;
       background-color: var(--surface);
       border: 1px solid var(--border-soft);
     }
 
-    .campusla-poster-v8 .barra-dominio {
+    .campusla-poster-v10 .barra-dominio {
       padding: 8px 16px;
       background-color: var(--surface);
       border-bottom: 1px solid var(--border-soft);
@@ -77,14 +76,14 @@
       flex-wrap: wrap;
     }
 
-    .campusla-poster-v8 .dominio-top {
+    .campusla-poster-v10 .dominio-top {
       font-size: 0.8rem;
       font-weight: 800;
       color: var(--c-blue);
       text-decoration: none;
     }
 
-    .campusla-poster-v8 .cta-top {
+    .campusla-poster-v10 .cta-top {
       background-color: var(--c-yellow);
       color: var(--ink-main);
       border: none;
@@ -96,7 +95,7 @@
       display: inline-block;
     }
 
-    .campusla-poster-v8 .barra-negra-logo {
+    .campusla-poster-v10 .barra-negra-logo {
       background-color: var(--c-dark);
       padding: 12px 16px;
       display: flex;
@@ -104,159 +103,80 @@
       justify-content: space-between;
     }
 
-    .campusla-poster-v8 .logo-texto {
+    .campusla-poster-v10 .logo-texto {
       font-size: 1.12rem;
       font-weight: 900;
       letter-spacing: 0.04em;
       color: #ffffff;
     }
 
-    .campusla-poster-v8 .logo-texto .la-limon {
+    .campusla-poster-v10 .logo-texto .la-limon {
       color: var(--c-lime-neon);
     }
 
-    .campusla-poster-v8 .franja-colores {
+    .campusla-poster-v10 .franja-colores {
       display: grid;
       grid-template-columns: repeat(6, 1fr);
       height: 5px;
       width: 100%;
     }
 
-    .campusla-poster-v8 .franja-colores span:nth-child(1) { background-color: var(--c-pink); }
-    .campusla-poster-v8 .franja-colores span:nth-child(2) { background-color: var(--c-lime-neon); }
-    .campusla-poster-v8 .franja-colores span:nth-child(3) { background-color: var(--c-blue); }
-    .campusla-poster-v8 .franja-colores span:nth-child(4) { background-color: var(--c-orange); }
-    .campusla-poster-v8 .franja-colores span:nth-child(5) { background-color: var(--c-yellow); }
-    .campusla-poster-v8 .franja-colores span:nth-child(6) { background-color: var(--c-dark); }
+    .campusla-poster-v10 .franja-colores span:nth-child(1) { background-color: var(--c-pink); }
+    .campusla-poster-v10 .franja-colores span:nth-child(2) { background-color: var(--c-lime-neon); }
+    .campusla-poster-v10 .franja-colores span:nth-child(3) { background-color: var(--c-blue); }
+    .campusla-poster-v10 .franja-colores span:nth-child(4) { background-color: var(--c-orange); }
+    .campusla-poster-v10 .franja-colores span:nth-child(5) { background-color: var(--c-yellow); }
+    .campusla-poster-v10 .franja-colores span:nth-child(6) { background-color: var(--c-dark); }
 
-    .campusla-poster-v8 .cuerpo-poster {
-      padding: 26px 22px 22px;
+    .campusla-poster-v10 .cuerpo-poster {
+      padding: 30px 22px 26px;
       text-align: center;
     }
 
-    .campusla-poster-v8 .titulo-poster {
+    .campusla-poster-v10 .titulo-poster {
       font-size: 1.65rem;
       font-weight: 900;
       color: var(--ink-main);
-      margin-bottom: 8px;
+      margin-bottom: 10px;
       letter-spacing: -0.02em;
     }
 
-    .campusla-poster-v8 .copy-portal {
+    .campusla-poster-v10 .copy-portal {
       font-size: 1rem;
       font-weight: 800;
       color: var(--ink-main);
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
 
-    .campusla-poster-v8 .hl-amarillo {
+    .campusla-poster-v10 .hl-amarillo {
       background-color: var(--c-yellow);
       padding: 3px 9px;
       display: inline-block;
     }
 
-    .campusla-poster-v8 .subrayado-estilo-azul {
+    .campusla-poster-v10 .subrayado-estilo-azul {
       border-bottom: 3px solid var(--c-blue);
       padding-bottom: 1px;
     }
 
-    .campusla-poster-v8 .subrayado-estilo-limon {
+    .campusla-poster-v10 .subrayado-estilo-limon {
       border-bottom: 3px solid var(--c-lime-neon);
       padding-bottom: 1px;
     }
 
-    .campusla-poster-v8 .subrayado-estilo-rosa {
+    .campusla-poster-v10 .subrayado-estilo-rosa {
       border-bottom: 3px solid var(--c-pink);
       padding-bottom: 1px;
     }
 
-    .campusla-poster-v8 .subrayado-estilo-amarillo {
-      border-bottom: 3px solid var(--c-yellow);
-      padding-bottom: 1px;
-    }
-
-    .campusla-poster-v8 .frase-certifica {
-      font-size: 0.92rem;
+    .campusla-poster-v10 .frase-certifica {
+      font-size: 0.94rem;
       font-weight: 800;
       color: var(--ink-main);
-      margin-bottom: 8px;
       line-height: 1.5;
     }
 
-    .campusla-poster-v8 .frase-plana-oferta {
-      font-size: 0.84rem;
-      font-weight: 500;
-      color: var(--ink-muted);
-      margin-bottom: 18px;
-      line-height: 1.45;
-    }
-
-    .campusla-poster-v8 .zona-cta-azul {
-      margin-bottom: 20px;
-      display: flex;
-      justify-content: center;
-    }
-
-    .campusla-poster-v8 .boton-azul-red {
-      background-color: var(--c-blue);
-      color: #ffffff;
-      width: 50%;
-      min-width: 240px;
-      padding: 9px 14px;
-      font-size: 0.72rem;
-      font-weight: 900;
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      line-height: 1.3;
-      border: none;
-    }
-
-    .campusla-poster-v8 .pie-poster-diseno {
-      background-color: var(--surface);
-      border: 1px solid var(--border-soft);
-      border-top: 3px solid var(--c-dark);
-      padding: 18px 16px;
-      text-align: center;
-    }
-
-    .campusla-poster-v8 .sello-certifica-gratis {
-      display: inline-block;
-      background-color: var(--c-lime-neon);
-      color: var(--c-dark);
-      font-size: 0.76rem;
-      font-weight: 900;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      padding: 5px 14px;
-      margin-bottom: 10px;
-    }
-
-    .campusla-poster-v8 .dominio-final {
-      font-size: 0.88rem;
-      font-weight: 900;
-      color: var(--c-blue);
-      margin-bottom: 5px;
-    }
-
-    .campusla-poster-v8 .lema-mundial {
-      font-size: 1.05rem;
-      font-weight: 900;
-      color: var(--ink-main);
-      margin-bottom: 5px;
-    }
-
-    .campusla-poster-v8 .texto-gratis {
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: var(--ink-muted);
-    }
-
-    .campusla-poster-v8 .cinta-cierre-delgada {
+    .campusla-poster-v10 .cinta-cierre-delgada {
       background-color: var(--surface);
       border-top: 1px solid var(--border-soft);
       padding: 6px 14px;
@@ -268,13 +188,13 @@
       color: var(--ink-muted);
     }
 
-    .campusla-poster-v8 .cinta-cierre-delgada .url-cierre {
+    .campusla-poster-v10 .cinta-cierre-delgada .url-cierre {
       color: var(--c-blue);
     }
   </style>
 </head>
 <body>
-  <section class="campusla-poster-v8" aria-label="Póster patrocinios CampusLA">
+  <section class="campusla-poster-v10" aria-label="Póster patrocinios CampusLA">
     <div class="toolbar-descarga">
       <button type="button" id="btn-descargar-png-campusla" class="btn-descargar-png">
         Descargar PNG
@@ -308,25 +228,6 @@
         <p class="frase-certifica">
           <span class="subrayado-estilo-azul">Certifica cualquier área del conocimiento</span>, <span class="subrayado-estilo-limon">homologa en la universidad</span> y <span class="subrayado-estilo-rosa">gradúate</span>.
         </p>
-
-        <p class="frase-plana-oferta">
-          12 escuelas, diplomados, cursos, certificados internacionales, agentes IA, agencia de viajes, seguros y red social.
-        </p>
-
-        <div class="zona-cta-azul">
-          <a href="https://www.campuslatinoamerica.edu.co" target="_blank" rel="noopener noreferrer" class="boton-azul-red">
-            Únete a la red de CampusLA — www.campuslatinoamerica.edu.co
-          </a>
-        </div>
-
-        <div class="pie-poster-diseno">
-          <div class="sello-certifica-gratis">Certifica gratis</div>
-          <p class="dominio-final">www.campuslatinoamerica.edu.co</p>
-          <p class="lema-mundial">
-            <span class="subrayado-estilo-amarillo">De Clase Mundial</span>
-          </p>
-          <p class="texto-gratis">Es gratis y siempre lo será</p>
-        </div>
       </section>
 
       <div class="franja-colores" aria-hidden="true">
